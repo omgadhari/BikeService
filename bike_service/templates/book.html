@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Book a service{% endblock %}
+{% block content %}
+<section class="form-page">
+  <h1>Book a service</h1>
+  <p class="lead">Fill in your bike details and pick a date. We will confirm by phone.</p>
+  <form method="post" class="card-form" novalidate>
+    <label>Your name
+      <input name="name" value="{{ form.get('name','') }}" required></label>
+    <label>Mobile number
+      <input name="phone" inputmode="numeric" maxlength="10" value="{{ form.get('phone','') }}" required></label>
+    <label>Bike model
+      <input name="bike_model" placeholder="e.g. Hunter 350" value="{{ form.get('bike_model','') }}" required></label>
+    <label>Registration number
+      <input name="reg_no" placeholder="MH12 AB 1234" value="{{ form.get('reg_no','') }}"></label>
+    <label>Service
+      {% set pick = form.get('service') or selected or '' %}
+      <select name="service" required>
+        <option value="">Choose a service</option>
+        {% for s in services %}
+        <option value="{{ s.id }}" {{ 'selected' if pick == s.id }}>{{ s.name }} (&#8377;{{ s.price }})</option>
+        {% endfor %}
+      </select></label>
+    <label>Preferred date
+      <input type="date" name="service_date" min="{{ today }}" value="{{ form.get('service_date','') }}" required></label>
+    <label>Anything we should know?
+      <textarea name="notes" rows="3" placeholder="Strange noise, weak brakes, etc.">{{ form.get('notes','') }}</textarea></label>
+    <button class="btn" type="submit">Confirm booking</button>
+  </form>
+</section>
+{% endblock %}

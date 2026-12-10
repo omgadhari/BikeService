@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" style="background-image:
+  linear-gradient(90deg, #14110f 18%, rgba(20,17,15,.55) 60%, rgba(20,17,15,.15)),
+  url('{{ url_for('static', filename='images/hero.jpg') }}');">
+  <div class="hero-copy">
+    <h1>Expert care for every ride</h1>
+    <p>Serviced with passion, delivered with precision. Book a slot online and we will have your bike ready on the day.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('book') }}">Book a service</a>
+      <a class="btn btn-ghost" href="#services">See prices</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div><strong>20-point</strong> inspection on every bike</div>
+  <div><strong>Same-day</strong> delivery on general service</div>
+  <div><strong>Genuine</strong> parts, with bills for each</div>
+</section>
+
+<section id="services" class="services">
+  <h2>Services and prices</h2>
+  <p class="lead">Prices are for labour on motorcycles up to 500 cc. Parts are extra and quoted before work starts.</p>
+  <div class="service-list">
+    {% for s in services %}
+    <article class="service">
+      <div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+      <div class="service-meta">
+        <span class="price">&#8377;{{ "{:,}".format(s.price) }}</span>
+        <span class="time">{{ s.time }}</span>
+        <a href="{{ url_for('book', service=s.id) }}">Book this</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

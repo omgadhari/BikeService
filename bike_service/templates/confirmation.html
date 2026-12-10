@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Booking received{% endblock %}
+{% block content %}
+<section class="form-page">
+  <h1>Booking received</h1>
+  <p class="lead">Your booking number is <strong>#{{ b.id }}</strong>. Keep your mobile number handy to track progress.</p>
+  <dl class="summary">
+    <dt>Name</dt><dd>{{ b.name }}</dd>
+    <dt>Bike</dt><dd>{{ b.bike_model }}{% if b.reg_no %} ({{ b.reg_no }}){% endif %}</dd>
+    <dt>Service</dt><dd>{{ names[b.service_id] }}</dd>
+    <dt>Date</dt><dd>{{ b.service_date }}</dd>
+    <dt>Status</dt><dd>{{ b.status }}</dd>
+  </dl>
+  <a class="btn" href="{{ url_for('track') }}">Track my bike</a>
+</section>
+{% endblock %}

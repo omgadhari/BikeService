@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<section class="form-page wide">
+  <h1>Bookings <a class="logout" href="{{ url_for('logout') }}">Log out</a></h1>
+  {% if rows %}
+  <div class="table-wrap">
+  <table class="table">
+    <tr><th>#</th><th>Date</th><th>Customer</th><th>Phone</th><th>Bike</th><th>Service</th><th>Notes</th><th>Status</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td><td>{{ r.service_date }}</td><td>{{ r.name }}</td><td>{{ r.phone }}</td>
+      <td>{{ r.bike_model }}<br><small>{{ r.reg_no }}</small></td>
+      <td>{{ names[r.service_id] }}</td><td>{{ r.notes }}</td>
+      <td>
+        <form method="post" action="{{ url_for('set_status', booking_id=r.id) }}" class="inline">
+          <select name="status" onchange="this.form.submit()">
+            {% for s in ['Pending','In progress','Ready','Delivered','Cancelled'] %}
+            <option {{ 'selected' if r.status == s }}>{{ s }}</option>{% endfor %}
+          </select>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="lead">No bookings yet.</p>{% endif %}
+</section>
+{% endblock %}

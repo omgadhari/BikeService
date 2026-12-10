@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Machine Love Garage{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}">Machine Love <span>Garage</span></a>
+  <nav>
+    <a href="{{ url_for('home') }}#services">Services</a>
+    <a href="{{ url_for('track') }}">Track my bike</a>
+    <a class="btn btn-small" href="{{ url_for('book') }}">Book a service</a>
+  </nav>
+</header>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}<div class="flashes">
+    {% for cat, m in msgs %}<p class="flash {{ cat }}">{{ m }}</p>{% endfor %}
+  </div>{% endif %}
+{% endwith %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <p>Machine Love Garage &middot; Mon–Sat, 9 am to 7 pm &middot; Call 98765 43210</p>
+  <p><a href="{{ url_for('login') }}">Staff login</a></p>
+</footer>
+</body>
+</html>

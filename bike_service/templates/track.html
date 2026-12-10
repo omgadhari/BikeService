@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Track my bike{% endblock %}
+{% block content %}
+<section class="form-page">
+  <h1>Track my bike</h1>
+  <form method="post" class="card-form">
+    <label>Mobile number used for booking
+      <input name="phone" inputmode="numeric" maxlength="10" required></label>
+    <button class="btn" type="submit">Check status</button>
+  </form>
+  {% if rows is not none %}
+    {% if rows %}
+    <table class="table">
+      <tr><th>#</th><th>Bike</th><th>Service</th><th>Date</th><th>Status</th></tr>
+      {% for r in rows %}
+      <tr><td>{{ r.id }}</td><td>{{ r.bike_model }}</td><td>{{ names[r.service_id] }}</td>
+          <td>{{ r.service_date }}</td><td><span class="badge {{ r.status|replace(' ','-')|lower }}">{{ r.status }}</span></td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="lead">No bookings found for that number. Check the digits or <a href="{{ url_for('book') }}">book a service</a>.</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}
